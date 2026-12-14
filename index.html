@@ -298,7 +298,9 @@ var $$=function(s,el){return [].slice.call((el||document).querySelectorAll(s));}
 /* ---------- tabs per year ---------- */
 var TABS={3:[['assess','Assessment'],['rev','Revision'],['pics','Picture glossary'],['flash','Flashcards'],['quiz','Quiz'],['exam','Practice paper']],
  4:[['assess','Course'],['mock','Exam'],['rev','Topics'],['cw','Coursework'],['pics','Glossary'],['flash','Flashcards'],['quiz','Quiz'],['practice','Practice']]};
-function tabsFor(y){var Y=D.years[y],t=TABS[Y.ks].map(function(x){return x.slice();});if(y==='10')t.forEach(function(x){if(x[0]==='mock')x[1]='Assessment practice';});return t;}
+function tabsFor(y){var Y=D.years[y],t=TABS[Y.ks].map(function(x){return x.slice();});if(y==='10')t.forEach(function(x){if(x[0]==='mock')x[1]='Assessment practice';});if(y==='9')t.splice(2,0,['binary','Binary Labs']);return t;}
+var BINARY_URL='https://mjhracingnetworkquiz.my.canva.site/ict-binary-y9-term-2a';
+function vBinary(Y){main.innerHTML='<span class="tag">TERM 2</span><h2>Binary Labs: data representation</h2><p class="lead">Work through the Binary Labs activities below. If the page does not load, or it feels small on your screen, open it in its own tab.</p><p style="margin:0 0 16px"><a class="btn" href="'+BINARY_URL+'" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Open Binary Labs in a new tab &#8599;</a></p><div style="border:3px solid var(--line);border-radius:16px;overflow:hidden;background:#fff"><iframe src="'+BINARY_URL+'" title="Binary Labs: Year 9 data representation" style="display:block;width:100%;height:80vh;min-height:560px;border:0" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe></div>';}
 
 var yb=document.querySelector('.years');
 YEARS.forEach(function(y){var b=document.createElement('button');b.type='button';b.textContent=y;b.dataset.y=y;b.setAttribute('aria-label','Year '+y);yb.appendChild(b);});
@@ -319,7 +321,7 @@ function render(){
  document.title='Computer Science · Year '+state.y+' · Harris Academy Peckham';
  $$('button[data-y]',yb).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.y===state.y?'true':'false');});
  document.getElementById('tabs').innerHTML=tabs.map(function(t){return '<button data-v="'+t[0]+'"'+(t[0]===state.t?' aria-current="page"':'')+'>'+t[1]+'</button>';}).join('');
- ({assess:vAssess,rev:vRev,pics:vPics,flash:vFlash,quiz:vQuiz,exam:vExam,mock:vMock,code:vCode,practice:vPractice,cw:vCourse}[state.t]||vAssess)(Y);
+ ({assess:vAssess,rev:vRev,pics:vPics,flash:vFlash,quiz:vQuiz,exam:vExam,mock:vMock,code:vCode,practice:vPractice,cw:vCourse,binary:vBinary}[state.t]||vAssess)(Y);
 }
 
 /* ---------- Assessment / Papers ---------- */
